@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendario 2027</title>
+    <title>Calendario 2026</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -124,13 +124,13 @@
 
 <div class="card">
     <div class="foto-container">
-        <img id="foto-mese" src="" alt="Calendario 2027">
+        <img id="foto-mese" src="" alt="Calendario 2026">
     </div>
 
     <div class="nav-bar">
         <button class="nav-btn" onclick="cambiaMese(-1)">&#8249;</button>
         <div class="titolo-mese">
-            <h1 id="nome-mese">Mese 2027</h1>
+            <h1 id="nome-mese">Mese 2026</h1>
             <span id="sottotitolo-oggi"></span>
         </div>
         <button class="nav-btn" onclick="cambiaMese(1)">&#8250;</button>
@@ -146,7 +146,7 @@
 </div>
 
 <script>
-    const ANNO_CALENDARIO = 2027;
+    const ANNO_CALENDARIO = 2026;
     const oggi = new Date();
     const meseReale = oggi.getMonth(); // 0 = Gen, 11 = Dic
     const giornoReale = oggi.getDate();
@@ -159,12 +159,12 @@
         "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"
     ];
 
-    // Festività nazionali italiane 2027 (mese 0-11: giorno)
+    // Festività nazionali italiane 2026 (mese 0-11: giorno)
     const festivita = {
         "0-1": "Capodanno",
         "0-6": "Epifania",
-        "2-28": "Pasqua",
-        "2-29": "Pasquetta",
+        "3-5": "Pasqua",
+        "3-6": "Pasquetta",
         "3-25": "Liberazione",
         "4-1": "Festa dei Lavoratori",
         "5-2": "Festa della Repubblica",
@@ -211,7 +211,6 @@
                 classi += " festa";
                 festeMese.push(`${d} ${mesiIt[meseCorrente]}: ${nomeFesta}`);
             }
-            // Evidenzia il giorno esatto se siamo nel 2027 (o comunque il giorno corrente come riferimento)
             if (meseCorrente === meseReale && d === giornoReale && annoReale === ANNO_CALENDARIO) {
                 classi += " oggi";
             }
