@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario 2027</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background: #f4f4f4; text-align: center; }
+        .header { background: #222; color: #fff; padding: 12px; font-size: 1.1rem; }
+        img { max-width: 100%; height: auto; display: block; margin: 10px auto; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+    </style>
+</head>
+<body>
+    <div class="header" id="intestazione">Caricamento...</div>
+    <img id="foto-mese" src="" alt="Calendario 2027">
+
+    <script>
+        const oggi = new Date();
+        const numeroMese = String(oggi.getMonth() + 1).padStart(2, '0'); // Da "01" a "12"
+        const giorno = String(oggi.getDate()).padStart(2, '0');
+        const anno = oggi.getFullYear();
+
+        const mesiIt = [
+            "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
+            "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"
+        ];
+        const nomeMese = mesiIt[oggi.getMonth()];
+
+        // Aggiorna l'intestazione e il titolo
+        document.getElementById('intestazione').innerHTML = 
+            `Oggi è il <strong>${giorno}/${numeroMese}/${anno}</strong> — ${nomeMese} 2027`;
+        document.title = `Calendario 2027 - ${nomeMese}`;
+
+        // Carica l'immagine del mese (es. 01.jpg, 02.jpg... 12.jpg)
+        const img = document.getElementById('foto-mese');
+        img.src = `${numeroMese}.jpg`;
+        img.alt = `Calendario ${nomeMese} 2027`;
+    </script>
+</body>
+</html>
